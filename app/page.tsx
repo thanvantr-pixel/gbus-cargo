@@ -40,7 +40,7 @@ export default function Home(){
   const [bookings,setBookings]=useState<any[]>([]);\n  const [selectedBooking,setSelectedBooking]=useState<any|null>(null);
   useEffect(()=>{try{const raw=localStorage.getItem("gbus-bookings-v1");if(raw)setBookings(JSON.parse(raw));}catch{setBookings([]);}},[]);
   const persistBookings=(items:any[])=>{setBookings(items);localStorage.setItem("gbus-bookings-v1",JSON.stringify(items));};
-  const confirmBooking=()=>{if(!sender.trim()||!receiver.trim()){window.alert("Please enter both consignor and consignee names.");return;}if(!Number(quantity)||Number(quantity)<1||Number(rate)<0){window.alert("Please enter a valid quantity and freight rate.");return;}const now=new Date();const date=now.toISOString().slice(0,10).replaceAll("-","");const seq=String(bookings.length+1).padStart(4,"0");const record={id:`GBS-${date.slice(2)}-${seq}`,createdAt:now.toISOString(),origin,destination,sender:sender.trim(),receiver:receiver.trim(),article,quantity:Number(quantity),rate:Number(rate),freight:total,payment,status:"Booked"};persistBookings([record,...bookings]);setSaved(true);};
+  const confirmBooking=()=>{if(!sender.trim()||!receiver.trim()){window.alert("Please enter both consignor and consignee names.");return;}if(!Number(quantity)||Number(quantity)<1||Number(rate)<0){window.alert("Please enter a valid quantity and freight rate.");return;}const now=new Date();const date=now.toISOString().slice(0,10).replaceAll("-","");const seq=String(bookings.length+1).padStart(4,"0");const record={id:`GBS-${date.slice(2)}-${seq}`,createdAt:now.toISOString(),origin,destination,sender:sender.trim(),receiver:receiver.trim(),senderPhone,receiverPhone,senderAddress,receiverAddress,senderGstin,receiverGstin,article,description,quantity:Number(quantity),rate:Number(rate),freight:total,loadingCharges:Number(loadingCharges||0),unloadingCharges:Number(unloadingCharges||0),gstAmount:Number(gstAmount||0),invoiceNumber,invoiceAmount:Number(invoiceAmount||0),invoiceDate,ewayBill,vehicle,transitBranch,payment,paymentMode,collectedBy,remarks,status:"Booked",cargoStatus:"Cargo Booked",settlementStatus:payment==="Paid"?"Pending confirmation":"Pending"};persistBookings([record,...bookings]);setSaved(true);};
   const [bookingTab,setBookingTab]=useState("System LR");
   const [origin,setOrigin]=useState("Coimbatore – Gandhipuram");
   const [destination,setDestination]=useState("Chennai – Koyambedu");
@@ -48,6 +48,25 @@ export default function Home(){
   const [rate,setRate]=useState("120");
   const [sender,setSender]=useState("");
   const [receiver,setReceiver]=useState("");
+  const [senderPhone,setSenderPhone]=useState("");
+  const [receiverPhone,setReceiverPhone]=useState("");
+  const [senderAddress,setSenderAddress]=useState("");
+  const [receiverAddress,setReceiverAddress]=useState("");
+  const [senderGstin,setSenderGstin]=useState("");
+  const [receiverGstin,setReceiverGstin]=useState("");
+  const [description,setDescription]=useState("");
+  const [ewayBill,setEwayBill]=useState("");
+  const [invoiceNumber,setInvoiceNumber]=useState("");
+  const [invoiceAmount,setInvoiceAmount]=useState("");
+  const [invoiceDate,setInvoiceDate]=useState("");
+  const [loadingCharges,setLoadingCharges]=useState("0");
+  const [unloadingCharges,setUnloadingCharges]=useState("0");
+  const [gstAmount,setGstAmount]=useState("0");
+  const [vehicle,setVehicle]=useState("");
+  const [transitBranch,setTransitBranch]=useState("");
+  const [paymentMode,setPaymentMode]=useState("Cash");
+  const [collectedBy,setCollectedBy]=useState("Admin User");
+  const [remarks,setRemarks]=useState("");
   const [article,setArticle]=useState("Carton / Box");
   const [payment,setPayment]=useState("Paid");
   const [activeFilter,setActiveFilter]=useState("All");
@@ -72,7 +91,7 @@ export default function Home(){
     <main className="main">
       <header className="topbar"><div className="top-left"><button className="menu-btn" onClick={()=>setMobile(true)}><Menu/></button><div className="crumb">Workspace <ChevronRight size={14}/> <b>{page}</b></div></div><div className="top-actions"><div className="global-search"><Search size={16}/><input placeholder="Search anything..." value={query} onChange={e=>setQuery(e.target.value)}/><kbd>⌘ K</kbd></div><button className="icon-btn notification" onClick={()=>setShowNotice(!showNotice)}><Bell size={19}/><i/></button><button className="profile" onClick={()=>setShowProfile(!showProfile)}><div className="avatar">AD</div><span><b>Admin User</b><small>Coimbatore Branch</small></span><ChevronDown size={15}/></button>{showProfile&&<div className="profile-pop"><b>Admin User</b><span>Administrator access</span><button onClick={()=>{setShowProfile(false);go("Settings")}}>Account settings</button></div>}{showNotice&&<div className="notice-pop"><b>Notifications</b><p>4 consignments are awaiting dispatch.</p><p>2 deliveries are past their expected date.</p></div>}</div></header>
       <div className="content">
-        {page==="Dashboard"?<Dashboard go={go} query={query} setQuery={setQuery} activeFilter={activeFilter} setActiveFilter={setActiveFilter} filtered={filtered}/>:page==="New Booking"?<Booking onConfirm={confirmBooking} bookingTab={bookingTab} setBookingTab={setBookingTab} origin={origin} setOrigin={setOrigin} destination={destination} setDestination={setDestination} quantity={quantity} setQuantity={setQuantity} rate={rate} setRate={setRate} sender={sender} setSender={setSender} receiver={receiver} setReceiver={setReceiver} article={article} setArticle={setArticle} payment={payment} setPayment={setPayment} total={total} saved={saved} setSaved={setSaved}/>:page==="Find LR"?<BookingRegister bookings={bookings} query={query} setQuery={setQuery} onView={setSelectedBooking}/>:<GenericPage page={page} go={go}/>}
+        {page==="Dashboard"?<Dashboard go={go} query={query} setQuery={setQuery} activeFilter={activeFilter} setActiveFilter={setActiveFilter} filtered={filtered}/>:page==="New Booking"?<Booking onConfirm={confirmBooking} bookingTab={bookingTab} setBookingTab={setBookingTab} origin={origin} setOrigin={setOrigin} destination={destination} setDestination={setDestination} quantity={quantity} setQuantity={setQuantity} rate={rate} setRate={setRate} sender={sender} setSender={setSender} receiver={receiver} setReceiver={setReceiver} senderPhone={senderPhone} setSenderPhone={setSenderPhone} receiverPhone={receiverPhone} setReceiverPhone={setReceiverPhone} senderAddress={senderAddress} setSenderAddress={setSenderAddress} receiverAddress={receiverAddress} setReceiverAddress={setReceiverAddress} senderGstin={senderGstin} setSenderGstin={setSenderGstin} receiverGstin={receiverGstin} setReceiverGstin={setReceiverGstin} description={description} setDescription={setDescription} ewayBill={ewayBill} setEwayBill={setEwayBill} invoiceNumber={invoiceNumber} setInvoiceNumber={setInvoiceNumber} invoiceAmount={invoiceAmount} setInvoiceAmount={setInvoiceAmount} invoiceDate={invoiceDate} setInvoiceDate={setInvoiceDate} loadingCharges={loadingCharges} setLoadingCharges={setLoadingCharges} unloadingCharges={unloadingCharges} setUnloadingCharges={setUnloadingCharges} gstAmount={gstAmount} setGstAmount={setGstAmount} vehicle={vehicle} setVehicle={setVehicle} transitBranch={transitBranch} setTransitBranch={setTransitBranch} paymentMode={paymentMode} setPaymentMode={setPaymentMode} collectedBy={collectedBy} setCollectedBy={setCollectedBy} remarks={remarks} setRemarks={setRemarks} article={article} setArticle={setArticle} payment={payment} setPayment={setPayment} total={total} saved={saved} setSaved={setSaved}/>:page==="Find LR"?<BookingRegister bookings={bookings} query={query} setQuery={setQuery} onView={setSelectedBooking}/>:<GenericPage page={page} go={go}/>}
         <footer>© 2026 GBUS Logistics Services <span>•</span> Cargo Operations Platform <span className="footer-right">Version 0.1 · Design preview</span></footer>
       </div>
     </main>
