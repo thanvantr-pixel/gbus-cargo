@@ -97,6 +97,7 @@ export default function Home(){
         <footer>© 2026 GBUS Logistics Services <span>•</span> Cargo Operations Platform <span className="footer-right">Version 0.1 · Design preview</span></footer>
       </div>
     </main>
+    {selectedBooking&&<LRReceipt booking={selectedBooking} onClose={()=>setSelectedBooking(null)} onCancel={()=>cancelBooking(selectedBooking)}/>}
   </div>
 }
 function Dashboard({go,query,setQuery,activeFilter,setActiveFilter,filtered}:any){
@@ -138,7 +139,7 @@ function BookingRegister({bookings,query,setQuery,onView}:any){
 function LRReceipt({booking:b,onClose,onCancel}:any){
  const date=new Date(b.createdAt||Date.now()).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
  const money=(v:any)=>"₹ "+Number(v||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
- return <div className="receipt-backdrop"><div className="receipt-toolbar"><div className="receipt-actions-left"><button className="btn btn-danger" onClick={onCancel} disabled={b.status==="Cancelled"}>Cancel booking</button><button className="btn btn-light" onClick={onClose}>Cancel / Close</button></div><button className="btn btn-primary" onClick={()=>window.print()}><FileText size={15}/> Print / Save PDF</button></div><article className="print-receipt">
+ return <div className="receipt-backdrop"><div className="receipt-toolbar"><div className="receipt-actions-left"><button className="btn btn-danger" onClick={onCancel} disabled={b.status==="Cancelled"}>Cancel booking</button><button className="btn btn-light" onClick={onClose}>Close</button></div><button className="btn btn-primary" onClick={()=>window.print()}><FileText size={15}/> Print / Save PDF</button></div><article className="print-receipt">
   <div className="receipt-brand"><div className="receipt-mark">G</div><div><h1>GBUS</h1><b>LOGISTICS SERVICES</b><small>CARGO CONSIGNMENT NOTE</small></div><div className="receipt-copy">ORIGINAL<br/><b>LR RECEIPT</b></div></div>
   <div className="receipt-title"><div><span>GOODS RECEIPT / LORRY RECEIPT</span><small>Keep this receipt for tracking and delivery reference.</small></div><div className="receipt-number"><small>LR NUMBER</small><b>{b.id}</b></div></div>
   <div className="receipt-meta"><div><small>BOOKING DATE</small><b>{date}</b></div><div><small>BOOKING BRANCH</small><b>Coimbatore Branch</b></div><div><small>PAYMENT TYPE</small><b>{b.payment}</b></div><div><small>BOOKING STATUS</small><b>{b.status||"Booked"}</b></div></div>
