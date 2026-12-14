@@ -37,7 +37,8 @@ export default function Home(){
   const [showProfile,setShowProfile]=useState(false);
   const [showNotice,setShowNotice]=useState(false);
   const [saved,setSaved]=useState(false);
-  const [bookings,setBookings]=useState<any[]>([]);\n  const [selectedBooking,setSelectedBooking]=useState<any|null>(null);
+  const [bookings,setBookings]=useState<any[]>([]);
+  const [selectedBooking,setSelectedBooking]=useState<any|null>(null);
   useEffect(()=>{try{const raw=localStorage.getItem("gbus-bookings-v1");if(raw)setBookings(JSON.parse(raw));}catch{setBookings([]);}},[]);
   const persistBookings=(items:any[])=>{setBookings(items);localStorage.setItem("gbus-bookings-v1",JSON.stringify(items));};
   const confirmBooking=()=>{if(!sender.trim()||!receiver.trim()){window.alert("Please enter both consignor and consignee names.");return;}if(!Number(quantity)||Number(quantity)<1||Number(rate)<0){window.alert("Please enter a valid quantity and freight rate.");return;}const now=new Date();const date=now.toISOString().slice(0,10).replaceAll("-","");const seq=String(bookings.length+1).padStart(4,"0");const record={id:`GBS-${date.slice(2)}-${seq}`,createdAt:now.toISOString(),origin,destination,sender:sender.trim(),receiver:receiver.trim(),senderPhone,receiverPhone,senderAddress,receiverAddress,senderGstin,receiverGstin,article,description,quantity:Number(quantity),rate:Number(rate),freight:total,loadingCharges:Number(loadingCharges||0),unloadingCharges:Number(unloadingCharges||0),gstAmount:Number(gstAmount||0),invoiceNumber,invoiceAmount:Number(invoiceAmount||0),invoiceDate,ewayBill,vehicle,transitBranch,payment,paymentMode,collectedBy,remarks,status:"Booked",cargoStatus:"Cargo Booked",settlementStatus:payment==="Paid"?"Pending confirmation":"Pending"};persistBookings([record,...bookings]);setSaved(true);};
